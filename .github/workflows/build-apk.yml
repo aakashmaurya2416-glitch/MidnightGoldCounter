@@ -29,7 +29,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: unzip -q MidnightGoldWidget-source-fixed.zip -d source
+        run:  unzip -q MidnightGoldWidget-source-fixed.zip -d source
           cd source/MidnightGoldWidget
           gradle --no-daemon assembleDebug
 
