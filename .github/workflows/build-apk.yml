@@ -1,15 +1,17 @@
-name: Build Midnight Gold APK
+
+name: Build Forever APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'MidnightGoldWidget-source.zip'
+      - 'MidnightGoldWidget-source-fixed.zip'
       - '.github/workflows/build-apk.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,14 +29,16 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build APK
+
+      - name: Build Forever APK
         run: |
           unzip -q MidnightGoldWidget-source-fixed.zip -d source
           cd source/MidnightGoldWidget
           gradle --no-daemon assembleDebug
 
-      - name: Upload APK
+      - name: Upload Forever APK
         uses: actions/upload-artifact@v4
         with:
-          name: MidnightGold-debug-APK
+          name: Forever-debug-APK
           path: source/MidnightGoldWidget/app/build/outputs/apk/debug/*.apk
+
