@@ -21,81 +21,131 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            ForeverScreen()
+            ForeverApp()
         }
     }
 }
 
 @Composable
-fun ForeverScreen() {
-    val background = Brush.verticalGradient(
-        colors = listOf(
-            Color(0xFF160D25),
-            Color(0xFF30152F),
-            Color(0xFF100D1B)
-        )
-    )
+fun ForeverApp() {
+    var page by remember { mutableStateOf("Home") }
+
+    val pink = Color(0xFFF18BAF)
+    val cream = Color(0xFFF5DFEA)
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = Color.Transparent
+        color = Color(0xFF160F20)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(background)
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "♥",
-                fontSize = 70.sp,
-                color = Color(0xFFFF8EAE)
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = "Forever",
-                fontSize = 42.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
-
-            Text(
-                text = "Two hearts, one story.",
-                fontSize = 16.sp,
-                color = Color(0xFFE8C9DA)
-            )
-
-            Spacer(modifier = Modifier.height(48.dp))
-
-            Button(
-                onClick = { },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(55.dp),
-                shape = RoundedCornerShape(18.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFFE879A0)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF160F20),
+                            Color(0xFF351C38),
+                            Color(0xFF160F20)
+                        )
+                    )
                 )
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = "Get Started",
-                    fontSize = 17.sp,
-                    color = Color.White
+                    "FOREVER ♡",
+                    color = pink,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 4.sp
                 )
+
+                Spacer(Modifier.height(38.dp))
+
+                when (page) {
+                    "Home" -> {
+                        Text("♥", color = pink, fontSize = 65.sp)
+                        Text(
+                            "Two Hearts,",
+                            color = cream,
+                            fontSize = 30.sp,
+                            fontWeight = FontWeight.Light
+                        )
+                        Text(
+                            "One Story.",
+                            color = Color.White,
+                            fontSize = 34.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(Modifier.height(30.dp))
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = Color(0xFF35243E)
+                            ),
+                            shape = RoundedCornerShape(24.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                Modifier.padding(25.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text("YOUR JOURNEY TOGETHER", color = pink, fontSize = 12.sp)
+                                Spacer(Modifier.height(12.dp))
+                                Text("Forever starts here", color = Color.White, fontSize = 22.sp)
+                                Text("Every moment matters ♡", color = cream, fontSize = 14.sp)
+                            }
+                        }
+                    }
+
+                    "Chat" -> PageContent("Our Chat ♡", "A private space for two.")
+                    "Memories" -> PageContent("Our Memories ✧", "Your favourite moments, together.")
+                    else -> PageContent("Just Us ∞", "Two people. One beautiful story.")
+                }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
-
-            Text(
-                text = "Made with love ♡",
-                color = Color(0xFFBDA6C7),
-                fontSize = 13.sp,
-                textAlign = TextAlign.Center
-            )
+            NavigationBar(
+                containerColor = Color(0xFF211629)
+            ) {
+                listOf("Home", "Chat", "Memories", "Us").forEach { item ->
+                    NavigationBarItem(
+                        selected = page == item,
+                        onClick = { page = item },
+                        icon = {
+                            Text(
+                                when (item) {
+                                    "Home" -> "♡"
+                                    "Chat" -> "✉"
+                                    "Memories" -> "✧"
+                                    else -> "∞"
+                                },
+                                fontSize = 20.sp
+                            )
+                        },
+                        label = { Text(item) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = pink,
+                            selectedTextColor = pink,
+                            indicatorColor = Color(0xFF49304E),
+                            unselectedTextColor = cream
+                        )
+                    )
+                }
+            }
         }
+    }
+}
+
+@Composable
+fun PageContent(title: String, subtitle: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(title, color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(12.dp))
+        Text(subtitle, color = Color(0xFFF5DFEA), fontSize = 15.sp, textAlign = TextAlign.Center)
     }
 }
